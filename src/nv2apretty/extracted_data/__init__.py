@@ -525,6 +525,32 @@ def _process_set_stencil_func(_nv_class, _nv_op, nv_param):
     return f"0x{nv_param:X} {param_name}"
 
 
+# Values match the OpenGL glLogicOp enums.
+LOGIC_OPS: dict[int, str] = {
+    0x1500: "CLEAR",
+    0x1501: "AND",
+    0x1502: "AND_REVERSE",
+    0x1503: "COPY",
+    0x1504: "AND_INVERTED",
+    0x1505: "NOOP",
+    0x1506: "XOR",
+    0x1507: "OR",
+    0x1508: "NOR",
+    0x1509: "EQUIV",
+    0x150A: "INVERT",
+    0x150B: "OR_REVERSE",
+    0x150C: "COPY_INVERTED",
+    0x150D: "OR_INVERTED",
+    0x150E: "NAND",
+    0x150F: "SET",
+}
+
+
+def _process_set_logic_op(_nv_class, _nv_op, nv_param):
+    param_name = LOGIC_OPS.get(nv_param, "???")
+    return f"0x{nv_param:X} {param_name}"
+
+
 # See https://github.com/fgsfdsfgs/pbgl/blob/13fa676239f7de5a4189dd15a86979989adfe3fd/src/state.c#L315
 def _process_set_light_control(_nv_class, _nv_op, nv_param):
     param_info = "0x%X" % nv_param
@@ -2992,8 +3018,8 @@ CLASS_TO_COMMAND_PROCESSOR_MAP: dict[int, dict[int | StateArray | StructStateArr
         StateArray(NV097_SET_BACK_SCENE_AMBIENT_COLOR, 0x4, 3): _process_float_param,
         NV097_SET_BACK_MATERIAL_ALPHA: _process_float_param,
         StateArray(NV097_SET_BACK_MATERIAL_EMISSION, 0x4, 3): _process_float_param,
-        NV097_SET_LOGIC_OP_ENABLE: _process_passthrough,
-        NV097_SET_LOGIC_OP: _process_passthrough,
+        NV097_SET_LOGIC_OP_ENABLE: _process_boolean_param,
+        NV097_SET_LOGIC_OP: _process_set_logic_op,
         NV097_SET_LIGHT_TWO_SIDE_ENABLE: _process_passthrough,
         NV097_CLEAR_REPORT_VALUE: ParseNv097ClearReportValue,
         NV097_SET_ZPASS_PIXEL_COUNT_ENABLE: _process_passthrough,

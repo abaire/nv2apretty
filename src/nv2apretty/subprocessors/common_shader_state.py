@@ -30,6 +30,8 @@ from nv2apretty.extracted_data import (
     NV097_SET_FOG_PARAMS,
     NV097_SET_FOG_PLANE,
     NV097_SET_FRONT_POLYGON_MODE,
+    NV097_SET_LOGIC_OP,
+    NV097_SET_LOGIC_OP_ENABLE,
     NV097_SET_POINT_PARAMS,
     NV097_SET_POINT_PARAMS_ENABLE,
     NV097_SET_POINT_SIZE,
@@ -112,6 +114,8 @@ class CommonShaderState(PipelineState):
                 NV097_SET_FOG_PARAMS,
                 NV097_SET_FOG_PLANE,
                 NV097_SET_FRONT_POLYGON_MODE,
+                NV097_SET_LOGIC_OP,
+                NV097_SET_LOGIC_OP_ENABLE,
                 NV097_SET_POINT_PARAMS,
                 NV097_SET_POINT_PARAMS_ENABLE,
                 NV097_SET_POINT_SIZE,
@@ -335,6 +339,9 @@ class CommonShaderState(PipelineState):
             ret.append(f"\t\tColor constant: {self._process(NV097_SET_BLEND_COLOR)}")
 
         render_unusual_only(NV097_SET_BLEND_ENABLE, render_alpha_blend_state)
+
+        if self._get_raw_value(NV097_SET_LOGIC_OP_ENABLE):
+            ret.append(f"\tLogic op: {self._process(NV097_SET_LOGIC_OP)}")
 
         poly_front_mode = self._process(NV097_SET_FRONT_POLYGON_MODE)
         if poly_front_mode != "V_FILL":
